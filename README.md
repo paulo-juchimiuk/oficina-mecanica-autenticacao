@@ -29,7 +29,7 @@ O documento vai só com dígitos, como no cadastro da aplicação, e a validaç�
 
 **O token** é um JWT HS256 com `iss` igual a `oficina-mecanica-autenticacao`, `sub` igual ao documento, `perfil` igual a `CLIENTE`, e validade de 60 minutos. O segredo de assinatura é deste repositório, e não o do JWT de funcionário da aplicação (ADR-034).
 
-**O autorizador** recebe cada chamada às rotas do cliente, no formato 2.0 do API Gateway, e responde `{"isAuthorized": true}` só para um token com a assinatura deste segredo, o emissor certo, o perfil `CLIENTE` e dentro da validade. Qualquer outro, inclusive o token de funcionário, é recusado com `403` pelo gateway antes de chegar à aplicação, e a ausência do cabeçalho `Authorization` é recusada com `401`. A aplicação valida o mesmo token de novo e confere que a Ordem de Serviço é do cliente do `sub` (ADR-034).
+**O autorizador** confere o token das chamadas às rotas do cliente, no formato 2.0 do API Gateway, e responde `{"isAuthorized": true}` só para um token com a assinatura deste segredo, o emissor certo, o perfil `CLIENTE` e dentro da validade. Qualquer outro, inclusive o token de funcionário, é recusado com `403` pelo gateway antes de chegar à aplicação, e a ausência do cabeçalho `Authorization` é recusada com `401`. O gateway guarda a resposta do autorizador por até 300 segundos para o mesmo cabeçalho, e a aplicação valida o mesmo token de novo, a cada chamada, e confere que a Ordem de Serviço é do cliente do `sub` (ADR-034).
 
 **O log** de cada chamada é uma linha JSON com o `requestId` do API Gateway, o evento, o resultado e o documento mascarado, com só os dois últimos dígitos visíveis.
 
@@ -139,7 +139,15 @@ TOKEN=$(curl -s -X POST "$URL/autenticacao" -H 'Content-Type: application/json' 
 curl -s -H "Authorization: Bearer $TOKEN" "$URL/api/v1/acompanhamento/ACMP-8731a4acc01cc83d57ec255987403be8"
 ```
 
-A primeira chamada devolve `401`, barrada no gateway sem token; a segunda, o token; a última, a Ordem de Serviço da cliente desse CPF, que a carga de demonstração deixa recebida. Os logs:
+A primeira chamada devolve `401`, barrada no gateway sem token; a segunda, o token; a última, a Ordem de Serviço da cliente desse CPF, que a carga de demonstração deixa recebida.
+
+**A aprovação pelo cliente, no navegador:** abra o endereço abaixo, informe o CPF `08386379499`, da cliente dona da Ordem de Serviço que a carga deixa aguardando aprovação, e aprove ou recuse o orçamento de R$ 543,90. A página chama `POST /autenticacao` e depois as rotas do cliente com o token.
+
+```bash
+echo "$URL/acompanhamento.html?codigo=ACMP-e5a312adaec084e9ea783e0ff3f142a6"
+```
+
+Os logs:
 
 ```bash
 aws logs tail /aws/lambda/oficina-autenticacao --since 10m --format short
@@ -155,7 +163,7 @@ terraform -chdir=infra plan -destroy -out=destruicao.tfplan
 terraform -chdir=infra apply destruicao.tfplan
 ```
 
-**Ela levou 3m58s na medição.** A AWS libera as interfaces de rede de uma função em VPC alguns minutos depois de a função sair, e o security group dela só sai depois disso. A mesma destruição roda pelo botão do workflow "Infraestrutura", e a conferência de que nada ficou cobrando está no README do [cluster](https://github.com/paulo-juchimiuk/oficina-mecanica-infra-kubernetes#como-destruir).
+**Ela levou de 3m58s a 21m33s nas medições.** A AWS libera as interfaces de rede de uma função em VPC de alguns minutos a mais de vinte depois de a função sair, e o security group dela só sai depois disso. A mesma destruição roda pelo botão do workflow "Infraestrutura", e a conferência de que nada ficou cobrando está no README do [cluster](https://github.com/paulo-juchimiuk/oficina-mecanica-infra-kubernetes#como-destruir).
 
 ## A pipeline
 
