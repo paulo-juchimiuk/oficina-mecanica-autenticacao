@@ -184,7 +184,7 @@ Dois workflows do GitHub Actions, em runner hospedado pelo GitHub (`ubuntu-24.04
 
 As duas branches, `homologacao` e `main`, só recebem mudança por pull request e publicam nos ambientes do GitHub `homologacao` e `producao`, que apontam para o mesmo ambiente na AWS (ADR-037). Os workflows leem dois segredos do repositório: `AWS_ROLE_ARN` e `TF_STATE_BUCKET`.
 
-**Deploy ativo:** o ambiente é efêmero, criado e destruído a cada sessão de uso, e o endereço do gateway muda a cada subida. Ele sai no resumo da execução do `apply` e no parâmetro `/oficina/gateway/url`. A evidência de cada publicação é a execução dela na aba **Actions** deste repositório.
+**Deploy ativo:** o ambiente é efêmero, criado e destruído a cada sessão de uso, e o endereço do gateway muda a cada subida. Ele sai no resumo da execução do `apply` e no parâmetro `/oficina/gateway/url`. A evidência de cada publicação é a execução dela na aba **Actions** deste repositório. Um merge com o ambiente derrubado termina verde com a publicação pulada, então a execução mais recente pode não ser uma publicação. A última que publicou, com o ambiente de pé, é a [CI #6](https://github.com/paulo-juchimiuk/oficina-mecanica-autenticacao/actions/runs/49879238602), de 16/12/2026.
 
 ## As APIs
 
