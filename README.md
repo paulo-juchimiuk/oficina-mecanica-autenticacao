@@ -79,6 +79,16 @@ Em [`infra/`](infra/):
 
 **Por que a função lê o banco e não chama a aplicação:** o enunciado pede consultar a existência e o status do cliente na base de dados. Ela lê com o papel `autenticacao`, que só tem `SELECT` na tabela `cliente`, com a senha do Secrets Manager e conexão cifrada, e o segredo chega a ela pelo endpoint de VPC, porque uma função dentro da VPC não tem saída para a internet (ADR-035).
 
+## O desenho
+
+![Diagrama de contêineres deste repositório: o cliente chama o API Gateway, que leva a autenticação à função, valida o token no autorizador e encaminha à API REST; a função lê o cliente no banco e as duas funções leem os segredos](docs/arquitetura/autenticacao.svg)
+
+O desenho segue o Container Diagram do C4 Model, recortado na fronteira deste repositório:
+- **dentro dela:** o API Gateway, o autorizador, a função de autenticação e os segredos;
+- **fora dela:** a API REST e o banco, que vêm dos outros repositórios.
+
+Os funcionários também entram por este gateway, pelas rotas sem autorizador da tabela "As rotas do gateway"; o desenho mostra o caminho do cliente. Esse caminho, do CPF ao acompanhamento da Ordem de Serviço, mensagem a mensagem, está no [diagrama de sequência da autenticação](https://github.com/paulo-juchimiuk/oficina-mecanica-api/blob/main/docs/arquitetura/sequencia-autenticacao.svg), no repositório da aplicação.
+
 ## A ordem com os outros repositórios
 
 Este repositório sobe depois do banco e antes da publicação da aplicação, porque lê o balanceador e o banco, e a aplicação lê dele o segredo do token do cliente e o endereço do gateway (ADR-032):
@@ -178,4 +188,4 @@ As duas branches, `homologacao` e `main`, só recebem mudança por pull request 
 
 ## As APIs
 
-A rota desta função está descrita acima, em "O que a função faz". As da aplicação estão no contrato OpenAPI, [`openapi.yaml`](https://github.com/paulo-juchimiuk/oficina-mecanica-api/blob/main/openapi.yaml), servido pelo Swagger da própria aplicação, em `/swagger-ui.html` pelo gateway, e a forma de chamá-las está no README do [`oficina-mecanica-api`](https://github.com/paulo-juchimiuk/oficina-mecanica-api).
+A rota desta função está descrita acima, em "O que a função faz". As da aplicação estão no contrato OpenAPI, [`openapi.yaml`](https://github.com/paulo-juchimiuk/oficina-mecanica-api/blob/main/openapi.yaml), servido pelo Swagger da própria aplicação, em `/swagger-ui.html` pelo gateway, e a forma de chamá-las está no README do [`oficina-mecanica-api`](https://github.com/paulo-juchimiuk/oficina-mecanica-api). A collection do Postman, [`oficina-demo.postman_collection.json`](https://github.com/paulo-juchimiuk/oficina-mecanica-api/blob/main/docs/oficina-demo.postman_collection.json), chama esta rota e as da aplicação pelo gateway, com o endereço dele na variável `gateway`.
