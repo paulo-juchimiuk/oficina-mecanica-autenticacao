@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="830" height="800" viewBox="0 0 830 800" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#707070"/>
+    </marker>
+  </defs>
+  <rect width="830" height="800" fill="#ffffff"/>
+
+  <circle cx="415" cy="42" r="26" fill="#6b1010"/>
+  <rect x="310" y="60" width="210" height="106" rx="22" fill="#6b1010"/>
+  <text x="415" y="96" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#ffffff">Cliente</text>
+  <text x="415" y="112" text-anchor="middle" font-size="9.5" fill="#ffffff">[Pessoa]</text>
+  <text x="415" y="132" text-anchor="middle" font-size="10.5" fill="#ffffff">autentica pelo CPF, acompanha</text>
+  <text x="415" y="146" text-anchor="middle" font-size="10.5" fill="#ffffff">a OS e responde ao orçamento</text>
+
+  <rect x="15" y="210" width="800" height="350" fill="none" stroke="#d98a8a" stroke-width="1.3" stroke-dasharray="9 6"/>
+  <text x="27" y="538" font-size="13" fill="#8c1c1c">oficina-mecanica-autenticacao</text>
+  <text x="27" y="551" font-size="9.5" fill="#8c1c1c">[Sistema de software: a borda e a autenticação]</text>
+
+  <rect x="25" y="250" width="180" height="100" fill="#a52a2a"/>
+  <text x="115" y="278" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#ffffff">Autorizador</text>
+  <text x="115" y="294" text-anchor="middle" font-size="9.5" fill="#ffffff">[Contêiner: AWS Lambda, Java 25]</text>
+  <text x="115" y="313" text-anchor="middle" font-size="10.5" fill="#ffffff">aceita só o JWT do cliente,</text>
+  <text x="115" y="327" text-anchor="middle" font-size="10.5" fill="#ffffff">fora da VPC</text>
+
+  <rect x="325" y="250" width="180" height="100" fill="#a52a2a"/>
+  <text x="415" y="278" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#ffffff">API Gateway</text>
+  <text x="415" y="294" text-anchor="middle" font-size="9.5" fill="#ffffff">[Contêiner: HTTP API da AWS]</text>
+  <text x="415" y="313" text-anchor="middle" font-size="10.5" fill="#ffffff">a entrada pública, com as</text>
+  <text x="415" y="327" text-anchor="middle" font-size="10.5" fill="#ffffff">rotas e o log de acesso</text>
+
+  <rect x="625" y="250" width="180" height="100" fill="#a52a2a"/>
+  <text x="715" y="278" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#ffffff">Função de autenticação</text>
+  <text x="715" y="294" text-anchor="middle" font-size="9.5" fill="#ffffff">[Contêiner: AWS Lambda, Java 25]</text>
+  <text x="715" y="313" text-anchor="middle" font-size="10.5" fill="#ffffff">confere o CPF e emite o JWT,</text>
+  <text x="715" y="327" text-anchor="middle" font-size="10.5" fill="#ffffff">nas sub-redes privadas</text>
+
+  <rect x="25" y="430" width="180" height="90" fill="#a52a2a"/>
+  <text x="115" y="455" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#ffffff">Segredos</text>
+  <text x="115" y="471" text-anchor="middle" font-size="9.5" fill="#ffffff">[Contêiner: AWS Secrets Manager]</text>
+  <text x="115" y="490" text-anchor="middle" font-size="10.5" fill="#ffffff">o do JWT do cliente, criado</text>
+  <text x="115" y="504" text-anchor="middle" font-size="10.5" fill="#ffffff">aqui, e a senha do banco</text>
+
+  <rect x="325" y="600" width="180" height="100" fill="#8c1c1c"/>
+  <text x="415" y="626" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#ffffff">API REST</text>
+  <text x="415" y="642" text-anchor="middle" font-size="9.5" fill="#ffffff">[Contêiner: Java 25 e Spring Boot 4.1]</text>
+  <text x="415" y="661" text-anchor="middle" font-size="10.5" fill="#ffffff">confere o JWT de novo e</text>
+  <text x="415" y="675" text-anchor="middle" font-size="10.5" fill="#ffffff">autoriza a OS do cliente</text>
+  <text x="415" y="692" text-anchor="middle" font-size="9.5" font-style="italic" fill="#ffffff">de oficina-mecanica-api</text>
+
+  <path d="M625,610 L625,700 A90,13 0 0,0 805,700 L805,610 Z" fill="#8c1c1c"/>
+  <ellipse cx="715" cy="610" rx="90" ry="13" fill="#9c2424" stroke="#6b1010" stroke-width="1"/>
+  <text x="715" y="645" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#ffffff">Banco de dados</text>
+  <text x="715" y="661" text-anchor="middle" font-size="9.5" fill="#ffffff">[Contêiner: RDS for PostgreSQL 18]</text>
+  <text x="715" y="679" text-anchor="middle" font-size="10.5" fill="#ffffff">a tabela cliente</text>
+  <text x="715" y="696" text-anchor="middle" font-size="9.5" font-style="italic" fill="#ffffff">de oficina-mecanica-infra-banco</text>
+
+  <path d="M415,166 L415,248" fill="none" stroke="#707070" stroke-width="1.3" stroke-dasharray="7 5" marker-end="url(#ponta)"/>
+  <path d="M325,300 L207,300" fill="none" stroke="#707070" stroke-width="1.3" stroke-dasharray="7 5" marker-end="url(#ponta)"/>
+  <path d="M505,300 L623,300" fill="none" stroke="#707070" stroke-width="1.3" stroke-dasharray="7 5" marker-end="url(#ponta)"/>
+  <path d="M415,350 L415,598" fill="none" stroke="#707070" stroke-width="1.3" stroke-dasharray="7 5" marker-end="url(#ponta)"/>
+  <path d="M735,350 L735,595" fill="none" stroke="#707070" stroke-width="1.3" stroke-dasharray="7 5" marker-end="url(#ponta)"/>
+  <path d="M645,350 L645,470 L207,470" fill="none" stroke="#707070" stroke-width="1.3" stroke-dasharray="7 5" marker-end="url(#ponta)"/>
+  <path d="M115,350 L115,428" fill="none" stroke="#707070" stroke-width="1.3" stroke-dasharray="7 5" marker-end="url(#ponta)"/>
+
+  <text x="425" y="190" font-size="10.5" fill="#222222">autentica, acompanha e responde</text>
+  <text x="425" y="202" font-size="9.5" fill="#333333">[JSON/HTTPS, CPF e JWT do cliente]</text>
+
+  <text x="266" y="281" text-anchor="middle" font-size="10.5" fill="#222222">valida o token</text>
+  <text x="266" y="293" text-anchor="middle" font-size="9.5" fill="#333333">[rotas do cliente]</text>
+
+  <text x="565" y="281" text-anchor="middle" font-size="10.5" fill="#222222">autentica</text>
+  <text x="565" y="293" text-anchor="middle" font-size="9.5" fill="#333333">[POST /autenticacao]</text>
+
+  <text x="425" y="386" font-size="10.5" fill="#222222">encaminha</text>
+  <text x="425" y="398" font-size="9.5" fill="#333333">[HTTP, VPC Link e balanceador]</text>
+
+  <text x="725" y="512" text-anchor="end" font-size="10.5" fill="#222222">consulta o cliente</text>
+  <text x="725" y="524" text-anchor="end" font-size="9.5" fill="#333333">[JDBC, papel de leitura]</text>
+
+  <text x="230" y="488" font-size="10.5" fill="#222222">lê os dois segredos</text>
+  <text x="230" y="500" font-size="9.5" fill="#333333">[HTTPS, endpoint de VPC]</text>
+
+  <text x="125" y="386" font-size="10.5" fill="#222222">lê o segredo</text>
+  <text x="125" y="398" font-size="9.5" fill="#333333">[HTTPS]</text>
+
+  <text x="15" y="745" font-size="15" font-weight="bold" fill="#222222">[Contêiner] oficina-mecanica-autenticacao: a entrada pública e a autenticação</text>
+  <text x="15" y="764" font-size="10.5" fill="#555555">O cliente se identifica pelo CPF (ADR-033), com um JWT de emissor próprio (ADR-034), numa função em Java (ADR-035) atrás do gateway (ADR-036).</text>
+</svg>
